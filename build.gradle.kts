@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "org.nanoya"
-version = "1.3.0"
+version = "1.3.1"
 
 repositories {
     mavenCentral()
@@ -79,7 +79,9 @@ intellijPlatform {
 tasks {
     patchPluginXml {
         sinceBuild.set("251")
-        untilBuild.set("261.*")
+        // No upper bound: without this the Gradle plugin would derive untilBuild from the
+        // build platform (253.*). An explicit null drops the attribute from plugin.xml.
+        untilBuild.set(provider { null })
     }
     // Skip searchable options to avoid Gradle plugin Java 25 bug
     buildSearchableOptions {
